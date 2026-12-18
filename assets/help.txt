@@ -1,0 +1,29 @@
+Usage:
+  memos [flags]
+  memos [command]
+
+Available Commands:
+  completion  Generate the autocompletion script for the specified shell
+  config      Work with declarative configuration files
+  help        Help about any command
+  version     Print the current Memos version
+
+Flags:
+      --addr string                                 address of server
+      --config-apply string                         when to apply the declarative configuration: startup, or off to leave it to memos config apply (default "startup")
+      --config-dir string                           directory of declarative configuration files (default "/etc/memos/config")
+      --data string                                 data directory
+      --demo                                        enable demo mode
+      --driver string                               database driver (sqlite, mysql, postgres) (default "sqlite")
+      --dsn string                                  database source name (DSN)
+  -h, --help                                        help for memos
+      --instance-url string                         canonical external URL of the Memos instance
+      --log-level string                            log verbosity level (debug, info, warn, error) (default "info")
+      --port int                                    port of server (default 8081)
+      --rate-limit                                  enable request rate limiting (default true)
+      --trusted-proxies strings                     proxies whose forwarding headers identify the client: CIDRs, IPs, "private" (default; the loopback and private ranges), or "none" when the instance is reached without a header-rewriting proxy (default [private])
+      --unix-sock string                            path to the unix socket, overrides --addr and --port
+  -V, --version                                     print the current Memos version
+      --webhook-private-network-allowlist strings   private webhook destinations to allow (exact hostname, IP, or CIDR)
+
+Use "memos [command] --help" for more information about a command.

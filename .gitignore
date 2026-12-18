@@ -1,0 +1,8 @@
+/target
+**/*.rs.bk
+/oracle
+/data
+*.db
+*.db-shm
+*.db-wal
+__pycache__/

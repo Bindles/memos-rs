@@ -1,0 +1,33 @@
+[package]
+name = "memos-rs"
+version = "26.11.3"
+edition = "2021"
+description = "Rust port of Memos 26.11.3: self-hosted Markdown memo server with HTTP API and MCP"
+license = "MIT"
+rust-version = "1.80"
+
+[lib]
+name = "memos_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "memos"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32.1", features = ["bundled"] }
+bcrypt = "0.19"
+hmac = "0.12"
+sha2 = "0.10"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.8"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

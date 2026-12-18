@@ -1,0 +1,19 @@
+Work with declarative configuration files
+
+Usage:
+  memos config [command]
+
+Available Commands:
+  apply       Apply the configuration files to the instance in one transaction
+  plan        Show what applying the configuration files would change, without writing
+  state       Show the state record: the managed resources and the last apply
+  validate    Check the configuration files without a database
+
+Flags:
+      --config-dir string   directory of declarative configuration files (default "/etc/memos/config")
+      --data string         data directory of the instance
+      --driver string       database driver of the instance (sqlite, mysql, postgres) (default "sqlite")
+      --dsn string          database source name of the instance
+  -h, --help                help for config
+
+Use "memos config [command] --help" for more information about a command.
