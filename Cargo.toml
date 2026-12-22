@@ -4,7 +4,7 @@ version = "26.11.3"
 edition = "2021"
 description = "Rust port of Memos 26.11.3: self-hosted Markdown memo server with HTTP API and MCP"
 license = "MIT"
-rust-version = "1.80"
+rust-version = "1.89"
 
 [lib]
 name = "memos_rs"
@@ -19,7 +19,7 @@ axum = "0.8"
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-rusqlite = { version = "0.32.1", features = ["bundled"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
 bcrypt = "0.19"
 hmac = "0.12"
 sha2 = "0.10"
