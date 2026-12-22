@@ -71,6 +71,10 @@ def norm(obj, key=None):
                 return norm(json.loads(obj), key)
             except Exception:
                 return obj
+        # Protobuf deliberately varies the space after "proto:" per build
+        # (U+00A0 or U+0020). Normalize the prefix before comparison.
+        if obj.startswith("proto:\u00a0"):
+            return "proto: " + obj[len("proto:\u00a0"):]
         return obj
     return obj
 
