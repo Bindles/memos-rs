@@ -1567,9 +1567,7 @@ fn base64_error_message(content_b64: &str, raw: Option<&str>) -> String {
                 + 1;
         }
     }
-    format!(
-        "proto:\u{a0}(line {line}:{col}): invalid value for bytes field content: \"{content_b64}\""
-    )
+    format!("proto: (line {line}:{col}): invalid value for bytes field content: \"{content_b64}\"")
 }
 
 fn guess_mime(filename: &str) -> String {

@@ -40,4 +40,5 @@ jobs:
       - name: Release build
         run: cargo build --release
       - name: License check
+        if: runner.os == 'Linux'
         uses: EmbarkStudios/cargo-deny-action@v2

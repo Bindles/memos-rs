@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build the pinned Go Memos v26.11.3 binary that the parity checks compare against.
+# Build the pinned Go Memos 26.11.3 binary that the parity checks compare against.
 # Requires git and Go 1.24+. Output: $ORACLE_DIR/memos (or memos.exe on Windows).
 set -euo pipefail
 
-VERSION="v26.11.3"
+VERSION="26.11.3"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ORACLE_DIR="${ORACLE_DIR:-$ROOT/oracle}"
 SRC_DIR="$ORACLE_DIR/src"

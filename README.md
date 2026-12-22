@@ -5,7 +5,7 @@ self-hosted Markdown memo server with a REST API, SQLite storage and an
 OpenAPI-driven MCP endpoint.
 
 - Crate: `memos-rs` 26.11.3 · binary: `memos`
-- Upstream pinned: `usememos/memos` tag `v26.11.3` (MIT)
+- Upstream pinned: `usememos/memos` tag `26.11.3` (MIT)
 - Spec: [`docs/SPEC.md`](docs/SPEC.md) · Parity notes: [`PARITY.md`](PARITY.md)
 
 ## What works
@@ -60,7 +60,7 @@ OpenAPI-driven MCP endpoint.
 cargo test                                                    # unit + CLI tests
 ORACLE_BIN=/path/to/memos scripts/run-parity.sh               # differential matrix
 ORACLE_BIN=/path/to/memos.exe python tests/fixtures/parity_check.py
-scripts/fetch-oracle.sh                                       # build Go v26.11.3 oracle
+scripts/fetch-oracle.sh                                       # build Go 26.11.3 oracle
 cargo clippy --all-targets -- -D warnings
 cargo fmt --check
 cargo build --release
