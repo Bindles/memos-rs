@@ -94,3 +94,35 @@ fn config_validate_handles_missing_and_empty_dirs() {
     assert_eq!(String::from_utf8_lossy(&out.stdout), expected);
     let _ = std::fs::remove_dir_all(&base);
 }
+
+#[test]
+fn config_state_reports_missing_data_dir_with_platform_error() {
+    let missing =
+        std::env::temp_dir().join(format!("memos-rs-missing-data-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&missing);
+
+    let out = memos()
+        .args(["config", "state", "--data"])
+        .arg(&missing)
+        .output()
+        .expect("run memos");
+    assert_eq!(out.status.code(), Some(1));
+    assert!(out.stdout.is_empty());
+
+    let stderr = String::from_utf8_lossy(&out.stderr);
+    let expected = if cfg!(windows) {
+        format!(
+            "failed to open the data directory: GetFileAttributesEx {}: The system cannot find the file specified.",
+            missing.display()
+        )
+    } else {
+        format!(
+            "failed to open the data directory: stat {}: no such file or directory",
+            missing.display()
+        )
+    };
+    assert!(
+        stderr.contains(&format!("error={expected:?}")),
+        "unexpected stderr: {stderr}"
+    );
+}
