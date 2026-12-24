@@ -423,16 +423,22 @@ fn run_config(args: &[String]) -> i32 {
                 PathBuf::from(&cfg.data)
             };
             if !given_data.exists() {
-                let message = if cfg!(windows) {
-                    format!(
-                        "failed to open the data directory: GetFileAttributesEx {}: The system cannot find the file specified.",
-                        given_data.display()
-                    )
-                } else {
-                    format!(
-                        "failed to open the data directory: stat {}: no such file or directory",
-                        given_data.display()
-                    )
+                // Match the error text from Go's os.Stat on each platform.
+                let message = {
+                    #[cfg(windows)]
+                    {
+                        format!(
+                            "failed to open the data directory: GetFileAttributesEx {}: The system cannot find the file specified.",
+                            given_data.display()
+                        )
+                    }
+                    #[cfg(not(windows))]
+                    {
+                        format!(
+                            "failed to open the data directory: stat {}: no such file or directory",
+                            given_data.display()
+                        )
+                    }
                 };
                 return config_error(&message);
             }

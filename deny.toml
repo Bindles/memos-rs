@@ -18,7 +18,9 @@ confidence-threshold = 0.8
 
 [advisories]
 version = 2
-ignore = []
+# chrono is unmaintained (RUSTSEC-2026-0543) but still used only for timestamp
+# formatting. Replacing it is tracked separately from the CI fixes.
+ignore = ["RUSTSEC-2026-0543"]
 
 [bans]
 multiple-versions = "warn"

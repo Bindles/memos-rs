@@ -1,6 +1,6 @@
 # Parity notes: memos-rs vs Memos v26.11.3
 
-Oracle: Go build of `usememos/memos` tag `v26.11.3` (Windows amd64), built
+Oracle: Go build of `usememos/memos` tag `26.11.3` (Windows amd64), built
 with `-X .../version.Version=26.11.3 -X .../version.Commit=v26.11.3`.
 Differential matrix: `tests/fixtures/parity_check.py` (run by
 `scripts/run-parity.sh`).
